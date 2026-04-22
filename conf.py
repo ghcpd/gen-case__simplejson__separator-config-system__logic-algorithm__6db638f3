@@ -34,8 +34,8 @@ def compute_indent_separators(indent):
     """Return the (item_separator, key_separator) to use when *indent* is set.
 
     When pretty-printing, visual separation is provided by newlines and
-    indentation, so we tighten the separators by stripping trailing
-    whitespace to avoid redundant spaces in the output.
+    indentation between items, so we tighten the item separator while
+    preserving the conventional ``": "`` spacing between keys and values.
 
     Returns ``None`` when *indent* is ``None`` (callers should fall through
     to the class-level defaults in that case).
@@ -44,9 +44,9 @@ def compute_indent_separators(indent):
         return None
     base_item = ENCODING_DEFAULTS['item_separator']
     base_key = ENCODING_DEFAULTS['key_separator']
-    # Strip trailing whitespace from both separators — newlines/indent
-    # provide the necessary visual spacing in pretty-printed output.
-    return (base_item.rstrip(), base_key.rstrip())
+    # Keep the key/value separator readable while removing the now-redundant
+    # space after commas between pretty-printed items.
+    return (base_item.rstrip(), base_key)
 
 
 # Tool output defaults — used by simplejson.tool for consistent formatting
