@@ -14,23 +14,12 @@ import sys
 import simplejson as json
 
 
-def _load_tool_defaults():
-    """Load tool output defaults from project configuration when available."""
-    defaults = {
+def main():
+    tool_cfg = {
         'indent': '    ',
         'sort_keys': True,
         'use_decimal': True,
     }
-    try:
-        from conf import TOOL_DEFAULTS
-        defaults.update(TOOL_DEFAULTS)
-    except ImportError:
-        pass
-    return defaults
-
-
-def main():
-    tool_cfg = _load_tool_defaults()
     if len(sys.argv) == 1:
         infile = sys.stdin
         outfile = sys.stdout

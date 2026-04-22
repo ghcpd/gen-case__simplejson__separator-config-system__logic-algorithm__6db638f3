@@ -18,44 +18,6 @@ import sys, os
 # absolute, like shown here.
 #sys.path.append(os.path.abspath('some/directory'))
 
-# ---------------------------------------------------------------------------
-# Encoding configuration
-# ---------------------------------------------------------------------------
-# Centralized separator and formatting defaults used by both the encoder
-# module and the documentation examples.  Keeping them here avoids
-# hard-coded magic strings scattered across multiple files.
-
-ENCODING_DEFAULTS = {
-    'item_separator': ', ',
-    'key_separator': ': ',
-}
-
-def compute_indent_separators(indent):
-    """Return the (item_separator, key_separator) to use when *indent* is set.
-
-    When pretty-printing, visual separation is provided by newlines and
-    indentation, so we tighten the separators by stripping trailing
-    whitespace to avoid redundant spaces in the output.
-
-    Returns ``None`` when *indent* is ``None`` (callers should fall through
-    to the class-level defaults in that case).
-    """
-    if indent is None:
-        return None
-    base_item = ENCODING_DEFAULTS['item_separator']
-    base_key = ENCODING_DEFAULTS['key_separator']
-    # Strip trailing whitespace from both separators — newlines/indent
-    # provide the necessary visual spacing in pretty-printed output.
-    return (base_item.rstrip(), base_key.rstrip())
-
-
-# Tool output defaults — used by simplejson.tool for consistent formatting
-TOOL_DEFAULTS = {
-    'indent': '    ',
-    'sort_keys': True,
-    'use_decimal': True,
-}
-
 # General configuration
 # ---------------------
 

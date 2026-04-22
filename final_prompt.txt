@@ -1,0 +1,66 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: simplejson/simplejson
+- Local repo: /tmp/bugbash_gen-case__simplejson__separator-config-system__logic-algorithm__6db638f3_claude-opus-4.6_5akckurg/repo  (read & edit files here)
+- Docker container: bugbash-3f0ac500  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Pretty-printed JSON output is missing spaces between keys and values
+
+After upgrading to the latest version of simplejson, I'm seeing a formatting change in pretty-printed output that's breaking some downstream tooling.
+
+I have a script that generates JSON config files for our deployment pipeline. The output used to look like this when I used indentation:
+
+```json
+{
+    "database": "postgres",
+    "port": 5432
+}
+```
+
+But now the output has the keys and values jammed together without the space after the colon:
+
+```json
+{
+    "database":"postgres",
+    "port":5432
+}
+```
+
+This only happens when I'm using pretty-printing (passing an indent value). If I dump without indentation, the spacing looks normal. Our CI/CD pipeline does a diff check on generated config files and now every single file is showing as changed, which is blocking our releases.
+
+I noticed this started happening after I updated my development environment. I'm running Python 3.11 on Ubuntu 22.04. I tried reinstalling simplejson but the issue persists.
+
+I wonder if this could be related to some Python version compatibility issue? Or maybe there's a new default setting that changed? I didn't change any of my code — I'm just calling `dumps` with `indent=4` like I always have.
+
+This is kind of urgent for us since our deployment automation relies on the JSON output format being stable. Would appreciate any help figuring out what's going on.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-3f0ac500 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__simplejson__separator-config-system__logic-algorithm__6db638f3_claude-opus-4.6_5akckurg/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-3f0ac500 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_indent0 simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__simplejson__separator-config-system__logic-algorithm__6db638f3_claude-opus-4.6_5akckurg/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__simplejson__separator-config-system__logic-algorithm__6db638f3_claude-opus-4.6_5akckurg/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-3f0ac500 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_indent0 simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__simplejson__separator-config-system__logic-algorithm__6db638f3_claude-opus-4.6_5akckurg/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

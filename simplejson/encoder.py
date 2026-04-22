@@ -26,21 +26,6 @@ from .decoder import PosInf
 from .raw_json import RawJSON
 
 
-def _load_separator_config():
-    """Load separator defaults from conf module when available.
-
-    In development / documentation builds, the project-level ``conf`` module
-    provides ``compute_indent_separators`` so that separator policy is
-    defined in a single place.  When the package is installed stand-alone
-    the import will fail and we fall back to the built-in logic.
-    """
-    try:
-        from conf import compute_indent_separators
-        return compute_indent_separators
-    except ImportError:
-        return None
-
-_conf_compute_indent_separators = _load_separator_config()
 
 ESCAPE = re.compile(r'[\x00-\x1f\\"]')
 ESCAPE_ASCII = re.compile(r'([\\"]|[^\ -~])')
@@ -280,12 +265,7 @@ class JSONEncoder(object):
         if separators is not None:
             self.item_separator, self.key_separator = separators
         elif indent is not None:
-            if _conf_compute_indent_separators is not None:
-                _indent_seps = _conf_compute_indent_separators(indent)
-                if _indent_seps is not None:
-                    self.item_separator, self.key_separator = _indent_seps
-            else:
-                self.item_separator = ','
+            self.item_separator = ','
         if default is not None:
             self.default = default
         self.encoding = encoding
