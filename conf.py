@@ -44,9 +44,11 @@ def compute_indent_separators(indent):
         return None
     base_item = ENCODING_DEFAULTS['item_separator']
     base_key = ENCODING_DEFAULTS['key_separator']
-    # Strip trailing whitespace from both separators — newlines/indent
-    # provide the necessary visual spacing in pretty-printed output.
-    return (base_item.rstrip(), base_key.rstrip())
+    # Strip trailing whitespace from item_separator only — newlines/indent
+    # provide the necessary visual spacing between items in pretty-printed
+    # output.  The key_separator retains its space so that "key": value
+    # formatting is preserved.
+    return (base_item.rstrip(), base_key)
 
 
 # Tool output defaults — used by simplejson.tool for consistent formatting
